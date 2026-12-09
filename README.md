@@ -20,7 +20,7 @@ Open http://127.0.0.1:8000/. Set `PORT` to use another port. Run tests with `pyt
 
 Replace the URL with the actual deployment URL. The host controls the frame size; allow additional height or scrolling on narrow screens. No host-side JavaScript is needed.
 
-The lookup shows the FCC expiration date, status and name, with an all-day calendar event 90 days before expiration for Google, Outlook, or an Apple-compatible `.ics` download. The event itself is the reminder; notification settings depend on your calendar. Past reminder dates remain available. Verify the result with the FCC, particularly after a recent renewal. OpenCallbook updates its FCC data weekly; its anonymous API limit is shared by requests from the hosting server. The app does not maintain a database or store lookup history. Callsigns are sent to OpenCallbook; the hosting provider and OpenCallbook may keep operational logs.
+The lookup shows the FCC expiration date, status and name, with an all-day calendar event 90 days before expiration for Google, Outlook, or an Apple-compatible `.ics` download for active, unexpired licenses. The event itself is the reminder; notification settings depend on your calendar. For expired amateur licenses, the app displays guidance based on the two-year grace period instead. The calculation uses the visitor's local date; verify eligibility with the FCC, particularly near the deadline or after a recent renewal. OpenCallbook updates its FCC data weekly; its anonymous API limit is shared by requests from the hosting server. The app does not maintain a database or store lookup history. Callsigns are sent to OpenCallbook; the hosting provider and OpenCallbook may keep operational logs.
 
 ## Namecheap Shared Hosting deployment
 

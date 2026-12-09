@@ -2,6 +2,22 @@ const form = document.querySelector('#lookup');
 const result = document.querySelector('#result');
 const input = document.querySelector('#callsign');
 
+function displayStatus(status, expiry, today = new Date()) {
+  const currentDate = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  if ((status || '').toLowerCase() === 'active' && expiry && new Date(`${expiry}T00:00:00Z`).getTime() <= currentDate) return 'expiring';
+  return status || 'Unknown';
+}
+
+function expirationState(expiry, today = new Date()) {
+  const now = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  const date = new Date(`${expiry}T00:00:00Z`);
+  if (now <= date.getTime()) return 'current';
+  const graceEnd = new Date(date);
+  graceEnd.setUTCFullYear(date.getUTCFullYear() + 2);
+  if (graceEnd.getUTCMonth() !== date.getUTCMonth()) graceEnd.setUTCDate(0);
+  return now < graceEnd.getTime() ? 'grace' : 'beyond';
+}
+
 function calendar(call, expiry, days) {
   const day = new Date(`${expiry}T00:00:00Z`);
   day.setUTCDate(day.getUTCDate() - days);
@@ -27,11 +43,22 @@ form.addEventListener('submit', async event => {
     result.replaceChildren(); const card = document.createElement('div'); card.className = 'result-card';
     const add = (text, cls) => { const p = document.createElement('p'); p.textContent = text; p.className = cls; card.append(p); };
     const details = document.createElement('p'); details.className = 'detail';
-    details.append(document.createTextNode(`${data.name || 'Name unavailable'} (${data.status || 'Unknown'}) | `));
+    details.append(document.createTextNode(`${data.name || 'Name unavailable'} (${displayStatus(data.status, data.expiration)}) | `));
     const official = document.createElement('a'); official.href = data.fcc_url || 'https://wireless2.fcc.gov/UlsApp/UlsSearch/searchLicense.jsp'; official.target = '_blank'; official.rel = 'noopener'; official.textContent = data.fcc_url ? 'View details at FCC' : 'Search FCC licenses'; details.append(official); card.append(details);
     if (data.expiration) {
       const date = new Date(`${data.expiration}T00:00:00Z`);
       add(`Expiration: ${new Intl.DateTimeFormat('en-US', {dateStyle:'long', timeZone:'UTC'}).format(date)}`, 'date');
+      const state = expirationState(data.expiration);
+      if (state !== 'current' && data.service === 'AM') {
+        if (state === 'grace') {
+          add('You appear to be within the 2-year grace period. Renew your license now!', 'detail');
+        } else {
+          const message = document.createElement('p'); message.className = 'detail';
+          message.append('You appear to be beyond the 2-year grace period, read about ');
+          const credits = document.createElement('a'); credits.href = 'https://www.arrl.org/expired-license-credit'; credits.target = '_blank'; credits.rel = 'noopener'; credits.textContent = 'license credits';
+          message.append(credits, '.'); card.append(message);
+        }
+      } else if (state === 'current' && (data.status || '').toLowerCase() === 'active') {
       const links = document.createElement('div'); links.className = 'calendar';
       const label = document.createElement('span'); label.textContent = 'Add a 90-day calendar reminder:'; links.append(label);
       const start = new Date(`${data.expiration}T00:00:00Z`); start.setUTCDate(start.getUTCDate() - 90);
@@ -49,6 +76,7 @@ form.addEventListener('submit', async event => {
       const apple = document.createElement('a'); const url = calendar(data.callsign, data.expiration, 90); urls.push(url);
       apple.href = url; apple.download = `${data.callsign}-renew-90-days.ics`; apple.textContent = 'Apple (.ics)'; links.append(apple);
       card.append(links);
+      }
     } else { add('No expiration date available.', 'date'); }
     result.append(card);
   } catch (error) { if (input.value.trim().toUpperCase() === call) { result.textContent = error.message || 'Lookup is temporarily unavailable.'; result.className = 'error'; } }
