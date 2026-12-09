@@ -1,0 +1,56 @@
+# License Expiration Lookup
+
+A compact, embeddable Python WSGI app that looks up US radio license expiration dates through OpenCallbook. It requires Python 3.9 or newer and has no third-party Python dependencies. The built-in server is for local testing only.
+
+## Run locally
+
+```sh
+python3 app.py
+```
+
+Open http://127.0.0.1:8000/. Set `PORT` to use another port. Run tests with `python3 -m unittest discover -s tests`. Open `mock-site.html` in a browser while the server runs to test the iframe.
+
+## Embed
+
+```html
+<iframe src="https://kr4ml.net/license-expiry/"
+  title="License Expiration Lookup" width="100%" height="390"
+  style="border: 0;"></iframe>
+```
+
+Replace the URL with the actual deployment URL. The host controls the frame size; allow additional height or scrolling on narrow screens. No host-side JavaScript is needed.
+
+The lookup shows the FCC expiration date, status and name, with downloadable all-day calendar events 90 or 30 days before expiration. Import either `.ics` file into your calendar; the event itself is the reminder and its notification settings depend on your calendar. Past reminder dates remain available. Verify the result with the FCC, particularly after a recent renewal. OpenCallbook updates its FCC data weekly; its anonymous API limit is shared by requests from the hosting server. The app does not maintain a database or store lookup history. Callsigns are sent to OpenCallbook; the hosting provider and OpenCallbook may keep operational logs.
+
+## Namecheap Shared Hosting deployment
+
+Use cPanel's **Setup Python App** and Passenger, with the application root outside the domain document root. The following is an example; substitute the actual domain, path and account name.
+
+1. In cPanel **Domains**, configure the domain and DNS as needed.
+2. Upload the project files to `~/python_apps/license-expiry` outside the document root, or clone your repository there. Preserve any existing files before uploading.
+3. Under **Software → Setup Python App**, create an app using Python 3.9 or newer:
+
+   | Setting | Example value |
+   | --- | --- |
+   | Application root | `python_apps/license-expiry` |
+   | Application URL domain | `kr4ml.net` |
+   | Application URL path | `/license-expiry` |
+   | Application startup file | `passenger_wsgi.py` |
+   | Application entry point | `application` |
+
+   Use the public domain and keep the supplied `passenger_wsgi.py` in the application root. Preserve any cPanel-generated file separately.
+4. No dependencies or database are required. The server needs outbound HTTPS access to `opencallbook.com`.
+5. Save the settings and restart the app. Once HTTPS is available, test the public URL and the embedded view. Ensure server headers permit framing without conflicting `X-Frame-Options` or CSP `frame-ancestors` restrictions.
+6. For a 500 error, check **Metrics → Errors** in cPanel. If lookups fail, check outbound HTTPS access and OpenCallbook availability.
+
+### Updating the app
+
+Update the files in the application root (or pull your repository), then request a Passenger restart:
+
+```sh
+cd ~/python_apps/license-expiry
+mkdir -p tmp
+touch tmp/restart.txt
+```
+
+Test the public page and iframe after updating. This project does not deploy or publish automatically.
