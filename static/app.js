@@ -83,3 +83,9 @@ form.addEventListener('submit', async event => {
   finally { form.querySelector('button').disabled = false; }
 });
 input.addEventListener('input', () => { result.className = ''; result.replaceChildren(); });
+
+const callsignParameter = new URLSearchParams(window.location.search).get('callsign');
+if (callsignParameter !== null) {
+  input.value = callsignParameter;
+  form.requestSubmit();
+}
