@@ -36,15 +36,15 @@ Use cPanel's **Setup Python App** and Passenger, with the application root outsi
    ```sh
    mkdir -p ~/python_apps
    cd ~/python_apps
-   git clone https://github.com/jpasqua/LicenseExpiry.git kr4ml-license-expiry
+   git clone https://github.com/jpasqua/LicenseExpiry.git kr4ml/license-expiry
    ```
 
-   This creates `~/python_apps/kr4ml-license-expiry`. The repository must be available on GitHub before cloning. If the directory already exists and is not empty, preserve its contents; do not overwrite them. If cPanel has already created an application root, clone to a different unused directory (for example, use `kr4ml-license-expiry-source` as the final argument) and point the existing Python app's application root to that directory in Setup Python App. Preserve any cPanel-generated startup file separately and use the repository's `passenger_wsgi.py`.
+   This creates `~/python_apps/kr4ml/license-expiry`. The repository must be available on GitHub before cloning. If the directory already exists and is not empty, preserve its contents; do not overwrite them. If cPanel has already created an application root, clone to a different unused directory (for example, use `kr4ml/license-expiry-source` as the final argument) and point the existing Python app's application root to that directory in Setup Python App. Preserve any cPanel-generated startup file separately and use the repository's `passenger_wsgi.py`.
 3. Under **Software → Setup Python App**, create an app (or edit the existing app) using Python 3.9 or newer:
 
    | Setting | Example value |
    | --- | --- |
-   | Application root | `python_apps/kr4ml-license-expiry` |
+   | Application root | `python_apps/kr4ml/license-expiry` |
    | Application URL domain | `kr4ml.net` |
    | Application URL path | `/license-expiry` |
    | Application startup file | `passenger_wsgi.py` |
@@ -60,7 +60,7 @@ Use cPanel's **Setup Python App** and Passenger, with the application root outsi
 For a Git-based installation, run the following in cPanel **Terminal**, using the actual application root and branch name:
 
 ```sh
-cd ~/python_apps/kr4ml-license-expiry
+cd ~/python_apps/kr4ml/license-expiry
 git status --short
 git pull origin main
 mkdir -p tmp
