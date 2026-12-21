@@ -29,13 +29,6 @@ body {
     border-radius: 12px;
 }
 
-.eyebrow {
-    color: var(--accent, #32737a);
-    font-size: .72rem;
-    letter-spacing: .12em;
-    font-weight: 750;
-}
-
 h1 {
     font-size: 1.35rem;
     line-height: 1.2;
