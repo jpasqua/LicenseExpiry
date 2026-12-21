@@ -8,7 +8,7 @@ A compact, embeddable Python WSGI app that looks up US radio license expiration 
 python3 app.py
 ```
 
-Open http://127.0.0.1:8000/. Set `PORT` to use another port. Run tests with `python3 -m unittest discover -s tests`. Open `mock-site.html` in a browser while the server runs to test the iframe.
+Open http://127.0.0.1:8000/. Set `PORT` to use another port. Run tests with `python3 -m unittest discover -s tests`. The `embed_expiry.html` page shows live embedding examples using the deployed URL; replace its iframe URLs with `http://127.0.0.1:8000/` to test a local server.
 
 ## Embed
 
@@ -21,6 +21,8 @@ Open http://127.0.0.1:8000/. Set `PORT` to use another port. Run tests with `pyt
 Replace the URL with the actual deployment URL. The host controls the frame size; allow additional height or scrolling on narrow screens. No host-side JavaScript is needed.
 
 To prefill a call sign and start the lookup when the page loads, add the `callsign` query parameter to the page or iframe URL, for example `https://kr4ml.net/license-expiry/?callsign=KR4ML`. The visitor can still edit the field and perform another lookup.
+
+The `background`, `text`, and `accent` parameters set widget colors using six hexadecimal digits without `#`, as in `?background=faf4e8&text=332d25&accent=87421f`. Invalid values are ignored. Choose colors with adequate contrast, including white button text on the accent and accent links on the background. Parameters can be combined with `callsign`.
 
 The lookup shows the FCC expiration date, status and name, with an all-day calendar event 90 days before expiration for Google, Outlook, or an Apple-compatible `.ics` download for active, unexpired licenses. The event itself is the reminder; notification settings depend on your calendar. For expired amateur licenses, the app displays guidance based on the two-year grace period instead. The calculation uses the visitor's local date; verify eligibility with the FCC, particularly near the deadline or after a recent renewal. OpenCallbook updates its FCC data weekly; its anonymous API limit is shared by requests from the hosting server. The app does not maintain a database or store lookup history. Callsigns are sent to OpenCallbook; the hosting provider and OpenCallbook may keep operational logs.
 

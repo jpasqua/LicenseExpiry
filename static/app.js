@@ -1,6 +1,11 @@
 const form = document.querySelector('#lookup');
 const result = document.querySelector('#result');
 const input = document.querySelector('#callsign');
+const params = new URLSearchParams(window.location.search);
+for (const name of ['background', 'text', 'accent']) {
+  const value = params.get(name);
+  if (value && /^[0-9a-f]{6}$/i.test(value)) document.documentElement.style.setProperty(`--${name}`, `#${value}`);
+}
 
 function displayStatus(status, expiry, today = new Date()) {
   const currentDate = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
@@ -84,7 +89,7 @@ form.addEventListener('submit', async event => {
 });
 input.addEventListener('input', () => { result.className = ''; result.replaceChildren(); });
 
-const callsignParameter = new URLSearchParams(window.location.search).get('callsign');
+const callsignParameter = params.get('callsign');
 if (callsignParameter !== null) {
   input.value = callsignParameter;
   form.requestSubmit();

@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const element = {addEventListener() {}};
-const context = {document: {querySelector() { return element; }}, window: {location: {search: ''}}, URLSearchParams, Date};
+const context = {document: {querySelector() { return element; }, documentElement: {style: {setProperty() {}}}}, window: {location: {search: ''}}, URLSearchParams, Date};
 vm.createContext(context);
 vm.runInContext(fs.readFileSync('static/app.js', 'utf8'), context);
 const state = (expiry, year, month, day) => context.expirationState(expiry, new Date(year, month - 1, day));
